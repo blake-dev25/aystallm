@@ -4,17 +4,26 @@
   type PaperPageProps = {
     children: Snippet;
     marginDoodle?: Snippet;
+    marginDoodleSharesFirstRow?: boolean;
     measuring?: boolean;
   };
 
-  let { children, marginDoodle, measuring = false }: PaperPageProps = $props();
+  let {
+    children,
+    marginDoodle,
+    marginDoodleSharesFirstRow = false,
+    measuring = false
+  }: PaperPageProps = $props();
 </script>
 
 <div class="page-group" class:measuring>
   <div class="sheet-underneath sheet-underneath-back"></div>
   <div class="sheet-underneath sheet-underneath-front"></div>
 
-  <div class="notebook-paper">
+  <div
+    class="notebook-paper"
+    class:margin-doodle-shares-first-row={marginDoodle !== undefined && marginDoodleSharesFirstRow}
+  >
     {#if marginDoodle}
       <div class="margin-doodle">{@render marginDoodle()}</div>
     {/if}
@@ -135,6 +144,16 @@
     .page-group:not(.measuring) .margin-doodle {
       position: static;
       align-self: flex-end;
+    }
+
+    .page-group:not(.measuring) .margin-doodle-shares-first-row {
+      --margin-doodle-clearance: calc(var(--touch-target-size) + var(--space-2));
+    }
+
+    .page-group:not(.measuring) .margin-doodle-shares-first-row .margin-doodle {
+      position: absolute;
+      top: var(--space-2);
+      left: calc(var(--margin-line-offset) + var(--space-3));
     }
   }
 </style>

@@ -34,7 +34,10 @@
   {#if game.screen.name === 'results'}
     <ResultsScreen {game} firstPageMarginDoodle={settingsButton} />
   {:else}
-    <PaperPage marginDoodle={settingsAvailable ? settingsButton : undefined}>
+    <PaperPage
+      marginDoodle={settingsAvailable ? settingsButton : undefined}
+      marginDoodleSharesFirstRow={game.screen.name === 'quiz'}
+    >
       {#if game.screen.name === 'start'}
         <StartScreen {game} />
       {:else if game.screen.name === 'setup'}

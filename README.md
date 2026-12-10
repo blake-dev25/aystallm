@@ -1,6 +1,12 @@
-# Are You Smarter Than a Large Language Model?
+<p align="center">
+  <a href="https://areyousmarterthanalargelanguagemodel.com">
+    <img src="https://areyousmarterthanalargelanguagemodel.com/social-card.png" alt="Are You Smarter Than a Large Language Model?" width="400">
+  </a>
+</p>
 
-[areyousmarterthanalargelanguagemodel.com](https://areyousmarterthanalargelanguagemodel.com)
+<p align="center">
+  <strong><a href="https://areyousmarterthanalargelanguagemodel.com">areyousmarterthanalargelanguagemodel.com</a></strong> / <a href="https://x.com/blake__dev">@blake__dev</a>
+</p>
 
 A browser-based quiz where a person and a language model running on their own device answer the same questions in real time.
 
@@ -49,8 +55,16 @@ bun run dev
 | `bun run brand-images` | Generates the social card and icon images from `static/favicon.svg` (needs Chrome) |
 | `bun run deploy`       | Builds the site and deploys it to AWS with the CDK app in `infra/`                 |
 
-Deploying reads the AWS CLI profile, AWS account ID, and Route 53 hosted zone ID from `infra/.env`. Copy `infra/.env.example` to `infra/.env` and fill it in.
+## Feedback / Contributing
 
-## Licensing
+Bug reports and feature requests are welcome, feel free to [open an issue](https://github.com/blake-dev25/aystallm/issues). If you hit an error, include what happened, what you expected, your browser, and the error message.
 
-The project is licensed under Apache 2.0. Dependencies, fonts, and the models use permissive licenses such as Apache 2.0, MIT, or ISC. The desk texture is Teak Veneer by Jenelle van Heerden for Poly Haven, released under CC0.
+AYSTALLM is not currently accepting PRs.
+
+## License
+
+[Apache License 2.0](LICENSE)
+
+## Credits
+
+Are You Smarter Than a Large Language Model? is built and maintained by [Blake Dev](https://blake-dev.net) with AI assistance.

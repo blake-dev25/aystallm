@@ -105,7 +105,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    min-height: 2.75rem;
+    min-height: var(--quiz-choice-height, var(--touch-target-size));
     padding-inline: var(--space-2);
     border-radius: var(--radius);
     font-family: var(--font-family-printed);
@@ -162,6 +162,10 @@
   @container desk (width < 612px) {
     .answer-sheet {
       gap: var(--space-1);
+    }
+
+    .sheet-heading {
+      line-height: 1.1;
     }
 
     .choices {

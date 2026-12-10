@@ -108,8 +108,8 @@
   .icon-button {
     display: inline-grid;
     place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: var(--touch-target-size);
+    height: var(--touch-target-size);
     padding: 0;
     border: none;
     border-radius: 50%;

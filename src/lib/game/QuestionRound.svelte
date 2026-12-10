@@ -180,7 +180,11 @@
 
   @container desk (width < 612px) {
     .round {
-      gap: var(--space-3);
+      gap: var(--quiz-gap, var(--space-3));
+    }
+
+    .round-heading {
+      line-height: 1.2;
     }
 
     .answer-footer,

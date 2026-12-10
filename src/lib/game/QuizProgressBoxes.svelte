@@ -67,9 +67,10 @@
 
   @container desk (width < 612px) {
     .progress-boxes {
-      --reach-into-page-margin: 0rem;
-
-      grid-template-columns: repeat(10, minmax(0, 1.5rem));
+      grid-template-columns: repeat(10, minmax(0, 1.25rem));
+      justify-content: start;
+      gap: var(--space-1);
+      margin-inline-start: var(--margin-doodle-clearance, 0rem);
     }
   }
 </style>
