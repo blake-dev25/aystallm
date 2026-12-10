@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <clipPath id="paper-shape">
+    <rect width="32" height="32" rx="5" />
+  </clipPath>
+  <g clip-path="url(#paper-shape)">
+    <rect width="32" height="32" fill="#fdfdf8" />
+    <path d="M0 11.5H32M0 18.5H32M0 25.5H32" stroke="#c9dcf2" stroke-width="1.5" />
+    <path d="M7 0V32" stroke="#eaa0a0" stroke-width="1.5" />
+  </g>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="4.5" fill="none" stroke="#c9dcf2" />
+  <path
+    transform="translate(16.5 16.5) rotate(-6) scale(0.82) translate(-16.75 -14.2)"
+    d="M4.5 16.8 Q7.2 17.4 9 20.2 Q10.6 22.6 11.9 25.8 Q14.2 18.4 19 11.6 Q23 6.2 29 2.6"
+    fill="none"
+    stroke="#15803d"
+    stroke-width="4.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

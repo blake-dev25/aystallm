@@ -1,0 +1,4 @@
+{
+  "app": "bun bin/aystallm.ts",
+  "watch": { "include": [] }
+}
