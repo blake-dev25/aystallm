@@ -46,6 +46,7 @@
         <ModelLoadingScreen
           modelWasCached={game.screen.modelWasCached}
           progress={game.screen.progress}
+          webGpuFailed={game.screen.webGpuFailed}
         />
       {:else if game.screen.name === 'quiz'}
         <QuestionScreen {game} />

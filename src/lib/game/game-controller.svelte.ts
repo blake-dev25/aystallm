@@ -57,11 +57,18 @@ import {
 import { PromiseTimeoutError, settleWithinMilliseconds } from './promise-timeout.ts';
 import { waitMilliseconds } from './wait-milliseconds.ts';
 
+export type LoadingModelScreen = {
+  name: 'loading-model';
+  modelWasCached: boolean;
+  progress: ModelLoadProgress | null;
+  webGpuFailed: boolean;
+};
+
 export type GameScreen =
   | { name: 'preparing' }
   | { name: 'start' }
   | { name: 'setup' }
-  | { name: 'loading-model'; modelWasCached: boolean; progress: ModelLoadProgress | null }
+  | LoadingModelScreen
   | { name: 'quiz' }
   | { name: 'results' };
 
@@ -337,15 +344,17 @@ export class GameController {
     this.modelDeletionStatuses = NO_MODEL_DELETIONS;
     if (this.#loadedAi?.difficulty !== settings.aiDifficulty) {
       this.#releaseModel();
-      const modelWasCached = this.modelIsCached(settings.aiDifficulty);
-      this.screen = { name: 'loading-model', modelWasCached, progress: null };
+      this.screen = {
+        name: 'loading-model',
+        modelWasCached: this.modelIsCached(settings.aiDifficulty),
+        progress: null,
+        webGpuFailed: false
+      };
       try {
-        const { client } = await loadGameModel(
-          MODEL_BY_AI_DIFFICULTY[settings.aiDifficulty],
-          (progress) => {
-            this.screen = { name: 'loading-model', modelWasCached, progress };
-          }
-        );
+        const { client } = await loadGameModel(MODEL_BY_AI_DIFFICULTY[settings.aiDifficulty], {
+          onProgress: (progress) => this.#updateLoadingScreen({ progress }),
+          onWebGpuFailed: () => this.#updateLoadingScreen({ webGpuFailed: true })
+        });
         this.#loadedAi = { difficulty: settings.aiDifficulty, client };
         if (this.deviceReadiness) {
           this.deviceReadiness = { ...this.deviceReadiness, previousPageCrashed: false };
@@ -367,6 +376,12 @@ export class GameController {
     }
     this.screen = { name: 'quiz' };
     this.#askLlmIfUnanswered();
+  }
+
+  #updateLoadingScreen(changes: Partial<Omit<LoadingModelScreen, 'name'>>): void {
+    if (this.screen.name === 'loading-model') {
+      this.screen = { ...this.screen, ...changes };
+    }
   }
 
   #askLlmIfUnanswered(): void {

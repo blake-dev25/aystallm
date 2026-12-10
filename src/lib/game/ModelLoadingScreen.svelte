@@ -4,8 +4,10 @@
 
   let {
     modelWasCached,
-    progress
-  }: { modelWasCached: boolean; progress: ModelLoadProgress | null } = $props();
+    progress,
+    webGpuFailed
+  }: { modelWasCached: boolean; progress: ModelLoadProgress | null; webGpuFailed: boolean } =
+    $props();
 
   const isDownloading = $derived(
     !modelWasCached && progress !== null && progress.loadedBytes < progress.totalBytes
@@ -14,6 +16,9 @@
 
 <section class="loading-screen" aria-labelledby="loading-heading">
   <h1 id="loading-heading">Getting the LLM ready…</h1>
+  {#if webGpuFailed}
+    <p class="fallback-notice" role="alert">WebGPU error, falling back to WebAssembly</p>
+  {/if}
   {#if progress && isDownloading}
     <progress value={progress.loadedBytes} max={progress.totalBytes}></progress>
     <p role="status">
@@ -60,6 +65,10 @@
     font-family: var(--font-family-printed);
     font-size: 1.1rem;
     color: var(--color-pencil);
+  }
+
+  .fallback-notice {
+    font-weight: 700;
   }
 
   .tip {
